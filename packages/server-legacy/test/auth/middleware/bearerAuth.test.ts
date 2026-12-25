@@ -84,7 +84,9 @@ describe('requireBearerAuth middleware', () => {
 
     it.each([
         [undefined], // Token has no expiration time
-        [NaN] // Token has no expiration time
+        [NaN], // Token has no expiration time
+        [Number.POSITIVE_INFINITY], // Token has no expiration time
+        [Number.NEGATIVE_INFINITY] // Token has no expiration time
     ])('should reject tokens with no expiration time (expiresAt: %s)', async (expiresAt: number | undefined) => {
         const noExpirationAuthInfo: AuthInfo = {
             token: 'no-expiration-token',

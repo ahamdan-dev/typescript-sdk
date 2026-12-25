@@ -173,7 +173,7 @@ export async function verifyBearerToken(
     }
 
     // Check if the token is set to expire or if it is expired
-    if (typeof authInfo.expiresAt !== 'number' || Number.isNaN(authInfo.expiresAt)) {
+    if (typeof authInfo.expiresAt !== 'number' || !Number.isFinite(authInfo.expiresAt)) {
         throw new OAuthError(OAuthErrorCode.InvalidToken, 'Token has no expiration time');
     } else if (authInfo.expiresAt < Date.now() / 1000) {
         throw new OAuthError(OAuthErrorCode.InvalidToken, 'Token has expired');

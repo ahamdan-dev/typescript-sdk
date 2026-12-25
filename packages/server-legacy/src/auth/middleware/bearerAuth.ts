@@ -101,7 +101,7 @@ export function requireBearerAuth({
                 }
             }
 
-            if (typeof authInfo.expiresAt !== 'number' || Number.isNaN(authInfo.expiresAt)) {
+            if (typeof authInfo.expiresAt !== 'number' || !Number.isFinite(authInfo.expiresAt)) {
                 throw new InvalidTokenError('Token has no expiration time');
             } else if (authInfo.expiresAt < Date.now() / 1000) {
                 throw new InvalidTokenError('Token has expired');

@@ -78,11 +78,13 @@ describe('verifyBearerToken', () => {
             code: OAuthErrorCode.InvalidToken,
             message: 'Token has no expiration time'
         });
-        const nanVerifier = verifierReturning({ ...validAuthInfo, expiresAt: Number.NaN });
-        await expect(verifyBearerToken('Bearer t', { verifier: nanVerifier })).rejects.toMatchObject({
-            code: OAuthErrorCode.InvalidToken,
-            message: 'Token has no expiration time'
-        });
+        for (const expiresAt of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+            const nonFiniteVerifier = verifierReturning({ ...validAuthInfo, expiresAt });
+            await expect(verifyBearerToken('Bearer t', { verifier: nonFiniteVerifier })).rejects.toMatchObject({
+                code: OAuthErrorCode.InvalidToken,
+                message: 'Token has no expiration time'
+            });
+        }
     });
 
     it('rejects an expired token', async () => {
